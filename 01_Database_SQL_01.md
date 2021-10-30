@@ -6,7 +6,7 @@ SQL (Structured Query Language) : DB를 제어하는 언어. 다른 메이커 98
 Database에서 프로그래머의 목표 : 데이터의 CRUD(Create, Read, Update, Delete)
 
 ## sql1.sql 프로젝트 내용 ---------------    
-### 1. 테이블 만들기는 다음과 같은 형태로 :
+### 1. 테이블 만들기는 다음과 같은 형태로 : (Create RUD)
 ```Javascript
 create table 테이블 이름(
     필드네임 자료형(자료 길이),
@@ -47,10 +47,41 @@ create table 테이블 이름(
 ```
 ### 2.1 옵션의 종류 : 
 (1)not null : 필드값이 입력되지 않더라도 null처리 하지 않음. 아예 데이터 입력시 fail처리 해버림. null은 좋을게 없는 놈이니까 이 옵션은 테이블 생성시 기본 옵션이라고 생각하자.        
-(2)primary key : not null 기능이 기본적으로 포함되어있고, 중복 불허 기능도 들어가있음. 그 테이블을 대표하는 값. Hence, 테이블 하나에는 pk하나가 같이 있는게 좋다. <- 프로젝트 내용을 예를 들면, name이 중복되고, 혹은 다른 기타 내용도 중복되어 자료가 뭐가뭔지 구분하기 어려울 때 반드시 필요함.
+(2)primary key : not null 기능이 기본적으로 포함되어있고, 중복 불허 기능도 들어가있음. 그 테이블을 대표하는 값. Hence, 테이블 하나에는 pk하나가 같이 있는게 좋다. <- 프로젝트 내용을 예를 들면, name이 중복되고, 혹은 다른 기타 내용도 중복되어 자료가 뭐가뭔지 구분하기 어려울 때 반드시 필요함. 주민번호와 같은 개념 
 
-### 3 DB 내용 조회
+### 3.DB 내용 조회(c Read ud)
+```Javascript
 select 필드네임 from 테이블 이름;
+```
+위의 형태로 사용. 
 
+### 4. 수정(cr Update d)
+```Javascript
+e.g. 고유번호 10번인 사람의 영어점수를 100점으로 바꾸기              
+update student2 -- 어떤 테이블을 업데이트하겠다. update            
+set s_eng = 100 -- 테이블 내용 수정 설정. set          
+where s_no = 10 -- 어디에 있는 애? 조건 부여. pk를 이용해 특정 데이터에 조건 부여. 얘가 없으면, 모든 자료의 eng점수가 바뀌겠지. where        
+```
+위와 같은 방식으로 테이블 내의 데이터 내용을 수정할 수 있다.
 
+### 5. 삭제(CRU Delete)
+(1) 테이블 삭제
+```Javascript
+drop table 테이블 이름 --<휴지통으로 감. 용량 확보가 안됨. 찌꺼기가 남음.
+cascade constraint purge; --<휴지통에 안넣고, 테이블에 걸린 각종 규제들을 같이 전부 삭제.
+```
+(2) 데이터 삭제        
+e.g.예제에서 pk가 10인 학생의 정보를 지우고 싶다면?
+```Javascript
+delete student2 <-delete
+where s_no = 10; <-where. 어디?
+```
+의 형식으로 간단히 삭제 가능.
+
++select 기능
+```Javascript
+-- 저 테이블에의 학생 이름과 나이, 영어점수를 알고 싶다면?
+select s_name,s_age,s_eng from student2;
+```
+형태로 확인 가능.
 
