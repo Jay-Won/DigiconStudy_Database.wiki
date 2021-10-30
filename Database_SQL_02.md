@@ -83,9 +83,14 @@ where s_price = (                     <- 이 부분에 넣어준 것.
 ```
 이런식으로 넣어주는 것으로 해결 가능.
 
-
-
-
+* 정렬 기능 - order by 컬럼(필드명)	decs(역순, 내림차순). order by 기능은 기본적으로 오름차순 디폴트이기때문에 acs(오름차순)은 생략가능.      
+```Javascript 
+e.g. ) 과자 전체 이름순으로 정렬
+select * from snack
+where s_maker = '해태'
+order by s_name;
+```
+이런 식으로 사용.
 
 
 
